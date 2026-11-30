@@ -21,7 +21,7 @@
 <meta name="twitter:image" content="https://hildas-birthday.netlify.app/og-image.jpg">
 <meta name="theme-color" content="#EEE8DF">
 
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@200;300;400;500;600;700&family=Arvo:wght@700&family=DM+Serif+Display&display=swap" rel="stylesheet">
 <style>
 :root{
   --cream:#EEE8DF; --beige:#C4BCB0; --ocean:#2C365A; --cyan:#00FFFF;
@@ -53,7 +53,7 @@ svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.8;fill:none;stroke
 .fill{height:100%;width:0;background:var(--cream)}
 #sweet{font:italic clamp(1.05rem,4.8vw,1.4rem)/1.6 'Playfair Display',serif;max-width:420px;min-height:3.2em;transition:opacity .35s}
 #sweet.swap{opacity:0}
-#music{position:fixed;z-index:550;right:16px;bottom:calc(25% + 14px);width:44px;height:44px;border-radius:50%;background:var(--cream);border:1px solid var(--ocean);display:grid;place-items:center}
+#music{position:fixed;z-index:550;right:16px;bottom:calc(30% + 14px);width:44px;height:44px;border-radius:50%;background:var(--cream);border:1px solid var(--ocean);display:grid;place-items:center}
 #music.off::after{content:'';position:absolute;width:26px;height:2px;background:currentColor;transform:rotate(-45deg)}
 
 /* 2. Intro: square card that grows taller when the text is long */
@@ -79,7 +79,7 @@ svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.8;fill:none;stroke
 .hero h1{font-size:clamp(5rem,min(36vw,26vh),11rem);line-height:1}
 .hero h3{font-size:clamp(1.5rem,7vw,2.4rem);font-weight:400}
 .hero h1,.hero h3{text-shadow:0 0 14px var(--cream),0 0 28px var(--cream)}
-.bottom{flex:none;min-height:25%;background:var(--ocean);display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px clamp(24px,7vw,50px) calc(20px + var(--safe-b))}
+.bottom{flex:none;min-height:30%;background:var(--ocean);display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px clamp(24px,7vw,50px) calc(20px + var(--safe-b))}
 .bottom h2{color:var(--cream);font-size:14px;font-weight:400;letter-spacing:3px;text-transform:uppercase}
 .magic{width:54px;height:54px;flex:none;border-radius:50%;background:var(--beige);display:grid;place-items:center;animation:pulse 2s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(196,188,176,.7)}70%{box-shadow:0 0 0 16px rgba(196,188,176,0)}100%{box-shadow:0 0 0 0 rgba(196,188,176,0)}}
@@ -166,13 +166,22 @@ svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.8;fill:none;stroke
 #toast{position:fixed;z-index:700;left:50%;bottom:calc(100px + var(--safe-b));transform:translateX(-50%);width:max-content;max-width:85vw;background:#111;color:#fff;padding:10px 16px;border-radius:20px;font-size:.8rem;opacity:0;pointer-events:none;transition:opacity .3s}
 #toast.show{opacity:.95}
 
-/* Wide screens: show the whole photo beside the date instead of a cropped background */
+/* Date: stands on top of the bottom panel */
+.hero{justify-content:flex-end;align-items:flex-start;padding-top:8px;padding-bottom:6px}
+.date{text-align:left;position:relative;z-index:1;line-height:1;flex:none}
+.hero .date h1{font-family:'Arvo',serif;font-weight:700;font-size:clamp(5rem,min(40vw,22vh),13rem);line-height:.8;letter-spacing:-.03em}
+.hero .date h3{font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(2rem,min(11vw,6.5vh),3.8rem);line-height:1.1;margin-top:.1em}
+/* Wide screens: big centred photo whose colours melt into the page */
 @media (min-width:700px) and (min-aspect-ratio:1/1){
-  #home{background:linear-gradient(135deg,var(--cream) 60%,var(--beige))}
-  .hero{position:relative;flex:1 1 0;min-height:0;padding-left:10vw}
-  .portrait{display:block;position:absolute;top:16px;bottom:16px;right:10vw;aspect-ratio:2/3;max-width:45vw;border-radius:14px;background:var(--home-photo) center top/cover;box-shadow:0 18px 45px rgba(44,54,90,.3)}
-  .bottom{height:24%;min-height:90px}
-  #music{right:calc(10px)}
+  #home{background:var(--cream)}
+  #home::before{content:'';position:absolute;inset:-60px;z-index:-1;background:var(--home-photo) center/cover;filter:blur(45px);opacity:.45}
+  .hero{position:relative;flex:1 1 0;min-height:0;padding-left:6vw}
+  .portrait{display:block;position:absolute;top:8px;bottom:0;left:50%;transform:translateX(-50%);aspect-ratio:1/1;max-width:60vw;background:var(--home-photo) center top/cover;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent),linear-gradient(transparent,#000 6%);
+    mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent),linear-gradient(transparent,#000 6%);
+    -webkit-mask-composite:source-in;mask-composite:intersect}
+  .bottom{height:30%;min-height:90px}
+  #music{right:10px}
 }
 @media (max-height:520px){
   .hero{padding-block:8px}.hero h1{font-size:4rem}.bottom{padding-block:14px}
@@ -181,6 +190,11 @@ svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.8;fill:none;stroke
   .c-date b{font-size:2rem}.c-caption{display:none}
   .g-footer{padding-block:4px 8px}
   .g-top{margin-top:6px}#year-box{margin-top:4px}#year{padding-block:2px}
+}
+@media (max-height:520px){
+  .hero{padding-block:4px}
+  .hero .date h1{font-size:min(22vh,5rem)}
+  .hero .date h3{font-size:min(8vh,2rem)}
 }
 </style>
 </head>
@@ -215,7 +229,7 @@ svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.8;fill:none;stroke
       <button class="icon-btn" data-act="menu" aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </header>
-  <section class="hero"><div class="portrait" role="img" aria-label="Birthday photo"></div><h1 id="day"></h1><h3 id="month"></h3></section>
+  <section class="hero"><div class="portrait" role="img" aria-label="Birthday photo"></div><div class="date"><h1 id="day"></h1><h3 id="month"></h3></div></section>
   <footer class="bottom">
     <h2 id="greeting"></h2>
     <button class="magic" data-act="message" aria-label="Open your message"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></button>
@@ -277,7 +291,17 @@ const CONFIG = {
   headerLabel: ["HAPPY", "BIRTHDAY"],
   greeting: "Happy Birthday to you",
   introText: "Dear, we are coming to redefine style",
-  message: "Write your special birthday message here.\n\nMake it heartfelt and personal. It can be as long as you like.",
+  message: `Happy birthday, Hilda, our brightest part of the day,
+    With a smile that chases every cloud away.
+    Your eyes hold a kindness we are lucky to know,
+    And any room feels softer from your glow.
+    You give so freely, with a heart wide and true,
+    So today all that love comes back home to you.
+    May your laughter be loud and your worries be few,
+    May the dreams you've been nursing start coming through.
+    However the years and the miles may run,
+    We adore you, today and in all days to come
+    WE \u2764\uFE0F ANSAH-ABEDI HILDA.`,
   homeBackground: "images/photo2.jpg",
   backgroundFade: 0.6,   // 0 = photo fully clear, 1 = hidden under cream
   loadingSeconds: 8,
