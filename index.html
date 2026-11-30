@@ -25,7 +25,6 @@
 <meta name="theme-color" content="#EEE8DF">
 
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@200;300;400;500;600;700&family=Arvo:wght@700&family=DM+Serif+Display&display=swap" rel="stylesheet">
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
 <style>
 :root{
   --cream:#EEE8DF; --beige:#C4BCB0; --ocean:#2C365A; --cyan:#00FFFF;
@@ -215,10 +214,6 @@ svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.8;fill:none;stroke
 #hint{left:20px;right:20px;margin:0 auto;max-width:440px;bottom:calc(18px + var(--safe-b));font-size:.9rem;line-height:1.5;text-align:center}
 .done #mail-menu,.done #hint{visibility:visible}
 @media (max-height:520px){.sheet{height:calc(100vh - 140px);height:calc(100dvh - 140px)}#hint{bottom:8px;font-size:.75rem}}
-/* Credit line, bottom centre */
-.bottom{position:relative;padding-bottom:calc(44px + var(--safe-b))!important}
-.credit{position:absolute;left:12px;right:12px;bottom:calc(12px + var(--safe-b));display:flex;justify-content:center;align-items:center;gap:8px;color:var(--cream);font-size:.72rem;letter-spacing:.5px;text-decoration:none;opacity:.85;white-space:nowrap}
-.credit i{font-size:1.05rem}
 </style>
 </head>
 <body>
@@ -255,7 +250,6 @@ svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.8;fill:none;stroke
   <section class="hero"><div class="portrait" role="img" aria-label="Birthday photo"></div><div class="date"><h1 id="day"></h1><h3 id="month"></h3></div></section>
   <footer class="bottom">
     <h2 id="greeting"></h2>
-    <a class="credit" id="credit" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span id="credit-text"></span></a>
     <button class="magic" data-act="message" aria-label="Open your message"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></button>
   </footer>
 </main>
@@ -318,22 +312,10 @@ const CONFIG = {
   headerLabel: ["HAPPY", "BIRTHDAY"],
   greeting: "Happy Birthday to you",
   introText: "Dear, we are coming to redefine style",
-  message: `Happy birthday, Hilda, our brightest part of the day,
-    With a smile that chases every cloud away.
-    Your eyes hold a kindness we are lucky to know,
-    And any room feels softer from your glow.
-    You give so freely, with a heart wide and true,
-    So today all that love comes back home to you.
-    May your laughter be loud and your worries be few,
-    May the dreams you've been nursing start coming through.
-    However the years and the miles may run,
-    We adore you, today and in all days to come.
-    WE \u2764\uFE0F YOU HILDA`,
-  madeBy: "@Techprotocol",
-  whatsapp: "0545395049",   // your number with country code, digits only, e.g. "447000000000"
+  message: "Write your special birthday message here.\n\nMake it heartfelt and personal. It can be as long as you like.",
   menuHint: "Tap the three lines ☰ at the top right, then choose Gallery to see your photos.",
-  homeBackground: "images/photo2.jpg",
-  backgroundFade: 0.6,   
+  homeBackground: "images/background.jpg",
+  backgroundFade: 0.6,   // 0 = photo fully clear, 1 = hidden under cream
   loadingSeconds: 8,
   loadingMessages: [
     "Wrapping up something special for you…",
@@ -377,8 +359,6 @@ $("friend").textContent = CONFIG.name;
 CONFIG.headerLabel.forEach((t, i) => { if (i) $("label").append(el("br")); $("label").append(t); });
 $("greeting").textContent = CONFIG.greeting;
 $("hint").textContent = CONFIG.menuHint;
-$("credit-text").textContent = `© ${new Date().getFullYear()} Made by ${CONFIG.madeBy}`;
-if (CONFIG.whatsapp) $("credit").href = `https://wa.me/${CONFIG.whatsapp.replace(/\D/g, "")}`;
 $("day").textContent = CONFIG.birthday.day;
 $("month").textContent = fmt(bday, { month: "long" });
 $("home").style.setProperty("--home-photo", `url("${CONFIG.homeBackground}")`);
