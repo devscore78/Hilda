@@ -3,22 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Happy Birthday!</title>
+<title>Happy Birthday, Hilda!</title>
 
 <!-- SHARE PREVIEW (Open Graph)
      Link-preview bots do NOT run JavaScript, so these must be typed here.
-     Replace https://YOUR-DOMAIN.com with your real web address. -->
+     Replace https://hildas-birthday.netlify.app with your real web address. -->
 <meta name="description" content="A little birthday surprise, made just for you.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Happy Birthday!">
+<meta property="og:title" content="Happy Birthday, Hilda!">
 <meta property="og:description" content="A little birthday surprise, made just for you.">
-<meta property="og:url" content="https://YOUR-DOMAIN.com/">
-<meta property="og:image" content="https://YOUR-DOMAIN.com/og-image.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://hildas-birthday.netlify.app/">
+<meta property="og:image" content="https://hildas-birthday.netlify.app/og-image.jpg">
+<meta property="og:image:width" content="719">
+<meta property="og:image:height" content="950">
 <meta property="og:image:alt" content="Happy Birthday">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://YOUR-DOMAIN.com/og-image.jpg">
+<meta name="twitter:image" content="https://hildas-birthday.netlify.app/og-image.jpg">
 <meta name="theme-color" content="#EEE8DF">
 
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
@@ -42,11 +42,19 @@ svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.8;fill:none;stroke
 [hidden]{display:none!important}
 
 /* 1. Loader */
-#loader{z-index:900;background:#000;display:flex;flex-direction:column;justify-content:center;align-items:center;transition:transform .9s ease,visibility 0s .9s}
+#loader{z-index:900;background:linear-gradient(#2C365A,#0d1122);color:var(--cream);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:clamp(14px,4vh,36px);padding:20px;text-align:center;transition:transform .9s ease,visibility 0s .9s}
 #loader.done{transform:translateY(-100%);visibility:hidden}
-.track{width:min(60%,420px);height:4px;background:#222;border-radius:2px}
-.fill{height:100%;width:0;background:var(--cyan);box-shadow:0 0 10px var(--cyan);border-radius:2px}
-#loader-text{color:var(--cyan);font-size:.8rem;letter-spacing:2px;margin-top:12px}
+.ring{position:relative;width:min(76vw,52vh,340px);aspect-ratio:1;display:grid;place-items:center}
+#ticks{position:absolute;inset:0;width:100%;height:100%;stroke:var(--cyan);stroke-width:3;stroke-linecap:butt;filter:drop-shadow(0 0 4px rgba(0,255,255,.6));animation:spin 2.4s steps(60) infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ring-in{width:56%;display:flex;flex-direction:column;gap:12px;align-items:center}
+#loader-text{font:italic clamp(1rem,5vw,1.3rem) 'Playfair Display',serif}
+.track{width:100%;height:10px;background:rgba(196,188,176,.35);border-radius:6px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--cream)}
+#sweet{font:italic clamp(1.05rem,4.8vw,1.4rem)/1.6 'Playfair Display',serif;max-width:420px;min-height:3.2em;transition:opacity .35s}
+#sweet.swap{opacity:0}
+#music{position:fixed;z-index:550;right:16px;bottom:calc(25% + 14px);width:44px;height:44px;border-radius:50%;background:var(--cream);border:1px solid var(--ocean);display:grid;place-items:center}
+#music.off::after{content:'';position:absolute;width:26px;height:2px;background:currentColor;transform:rotate(-45deg)}
 
 /* 2. Intro: square card that grows taller when the text is long */
 #intro{z-index:800;display:flex;padding:calc(32px + var(--safe-t)) 28px calc(32px + var(--safe-b));overflow-y:auto;
@@ -61,7 +69,8 @@ svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.8;fill:none;stroke
 @keyframes blink{50%{opacity:0}}
 
 /* 3. Home */
-#home{display:flex;flex-direction:column;overflow-y:auto;background:linear-gradient(rgba(238,232,223,var(--fade)),rgba(238,232,223,var(--fade))),var(--home-photo) center/cover}
+#home{display:flex;flex-direction:column;overflow-y:auto;background:linear-gradient(rgba(238,232,223,var(--fade)),rgba(238,232,223,var(--fade))),var(--home-photo) center top/cover}
+.portrait{display:none}
 .header{margin:calc(16px + var(--safe-t)) 16px 0;padding:8px 10px;border:1px solid var(--ocean);border-radius:12px;background:var(--cream);display:flex;justify-content:space-between;align-items:center;gap:8px;flex:none}
 .header>div{display:flex;align-items:center;gap:10px;min-width:0}
 .header-label{font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;line-height:1.3}
@@ -69,6 +78,7 @@ svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.8;fill:none;stroke
 .hero{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;padding:24px clamp(24px,7vw,80px)}
 .hero h1{font-size:clamp(5rem,min(36vw,26vh),11rem);line-height:1}
 .hero h3{font-size:clamp(1.5rem,7vw,2.4rem);font-weight:400}
+.hero h1,.hero h3{text-shadow:0 0 14px var(--cream),0 0 28px var(--cream)}
 .bottom{flex:none;min-height:25%;background:var(--ocean);display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px clamp(24px,7vw,50px) calc(20px + var(--safe-b))}
 .bottom h2{color:var(--cream);font-size:14px;font-weight:400;letter-spacing:3px;text-transform:uppercase}
 .magic{width:54px;height:54px;flex:none;border-radius:50%;background:var(--beige);display:grid;place-items:center;animation:pulse 2s infinite}
@@ -156,7 +166,14 @@ svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.8;fill:none;stroke
 #toast{position:fixed;z-index:700;left:50%;bottom:calc(100px + var(--safe-b));transform:translateX(-50%);width:max-content;max-width:85vw;background:#111;color:#fff;padding:10px 16px;border-radius:20px;font-size:.8rem;opacity:0;pointer-events:none;transition:opacity .3s}
 #toast.show{opacity:.95}
 
-@media (min-width:800px){.hero{padding-left:10vw}}
+/* Wide screens: show the whole photo beside the date instead of a cropped background */
+@media (min-width:700px) and (min-aspect-ratio:1/1){
+  #home{background:linear-gradient(135deg,var(--cream) 60%,var(--beige))}
+  .hero{position:relative;flex:1 1 0;min-height:0;padding-left:10vw}
+  .portrait{display:block;position:absolute;top:16px;bottom:16px;right:10vw;aspect-ratio:2/3;max-width:45vw;border-radius:14px;background:var(--home-photo) center top/cover;box-shadow:0 18px 45px rgba(44,54,90,.3)}
+  .bottom{height:24%;min-height:90px}
+  #music{right:calc(10px)}
+}
 @media (max-height:520px){
   .hero{padding-block:8px}.hero h1{font-size:4rem}.bottom{padding-block:14px}
   .sheet{height:calc(100vh - 80px);height:calc(100dvh - 80px)}
@@ -170,9 +187,18 @@ svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.8;fill:none;stroke
 <body>
 
 <div id="loader" class="screen">
-  <div class="track"><div class="fill" id="fill"></div></div>
-  <div id="loader-text">LOADING 0%</div>
+  <div class="ring">
+    <svg id="ticks" viewBox="0 0 200 200" aria-hidden="true"></svg>
+    <div class="ring-in">
+      <div id="loader-text">Loading 0%</div>
+      <div class="track"><div class="fill" id="fill"></div></div>
+    </div>
+  </div>
+  <p id="sweet"></p>
 </div>
+
+<audio id="song" loop preload="auto"></audio>
+<button id="music" class="off" data-act="music" aria-label="Play or pause music" hidden><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></button>
 
 <div id="intro" class="screen no-bar">
   <div class="intro-card" id="intro-card"><h2><span id="typed" class="cursor"></span></h2></div>
@@ -189,7 +215,7 @@ svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.8;fill:none;stroke
       <button class="icon-btn" data-act="menu" aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </header>
-  <section class="hero"><h1 id="day"></h1><h3 id="month"></h3></section>
+  <section class="hero"><div class="portrait" role="img" aria-label="Birthday photo"></div><h1 id="day"></h1><h3 id="month"></h3></section>
   <footer class="bottom">
     <h2 id="greeting"></h2>
     <button class="magic" data-act="message" aria-label="Open your message"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></button>
@@ -246,15 +272,22 @@ svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.8;fill:none;stroke
    EDIT ONLY THIS BLOCK
    ===================================================== */
 const CONFIG = {
-  name: "Friend",
+  name: "Hilda",
   birthday: { month: 11, day: 30 },
   headerLabel: ["HAPPY", "BIRTHDAY"],
   greeting: "Happy Birthday to you",
   introText: "Dear, we are coming to redefine style",
   message: "Write your special birthday message here.\n\nMake it heartfelt and personal. It can be as long as you like.",
-  homeBackground: "images/photo3.jpg",
+  homeBackground: "images/background.jpg",
   backgroundFade: 0.6,   // 0 = photo fully clear, 1 = hidden under cream
-  loadingSeconds: 5,
+  loadingSeconds: 8,
+  loadingMessages: [
+    "Wrapping up something special for you…",
+    "Someone as lovely as you deserves a lovely day.",
+    "Lighting the candles…",
+    "Happy birthday, Hilda. This one is all yours."
+  ],
+  song: "audio/song.mp3",   // loops forever
 
   // Put your pictures in an "images" folder next to this file.
   // date: "YYYY-MM-DD", or leave "" to use today's date.
@@ -323,16 +356,59 @@ function typeInto(node, text, speed, onStep, onDone) {
 let introTimers = [], stopIntro = () => {};
 const later = (fn, ms) => introTimers.push(setTimeout(fn, ms));
 
+// Spinner ticks: they grow from a dot to a long line around the circle
+for (let i = 0; i < 60; i++) {
+  const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+  Object.entries({ x1: 100, x2: 100, y1: 2, y2: 3 + i / 59 * 22, transform: `rotate(${(i + 1) * 6} 100 100)` })
+    .forEach(([k, v]) => line.setAttribute(k, v));
+  $("ticks").append(line);
+}
+
 function runLoader() {
   const total = CONFIG.loadingSeconds * 1000, start = performance.now();
+  const msgs = CONFIG.loadingMessages;
+  let shownMsg = 0;
+  $("sweet").textContent = msgs[0] || "";
   (function tick(now) {
-    const pct = Math.min(100, Math.max(0, Math.round((now - start) / total * 100)));
+    const part = Math.min(1, Math.max(0, (now - start) / total));
+    const pct = Math.round(part * 100);
     $("fill").style.width = pct + "%";
-    $("loader-text").textContent = `LOADING ${pct}%`;
-    if (pct < 100) requestAnimationFrame(tick);
+    $("loader-text").textContent = `Loading ${pct}%`;
+    const i = Math.min(msgs.length - 1, Math.floor(part * msgs.length));
+    if (i > shownMsg) {
+      shownMsg = i;
+      $("sweet").classList.add("swap");
+      setTimeout(() => { $("sweet").textContent = msgs[i]; $("sweet").classList.remove("swap"); }, 350);
+    }
+    if (part < 1) requestAnimationFrame(tick);
     else { $("loader").classList.add("done"); runIntro(); }
   })(start);
 }
+
+/* ---------- Music ---------- */
+// Browsers (especially phones) may block sound until the visitor taps once.
+// So: try when the home page appears, and if blocked, start on the first tap.
+const song = $("song");
+let musicWanted = false, userPaused = false;
+if (CONFIG.song) { song.src = CONFIG.song; $("music").hidden = false; }
+song.onerror = () => { $("music").hidden = true; };
+song.onplay = () => $("music").classList.remove("off");
+song.onpause = () => $("music").classList.add("off");
+const playSong = () => { if (CONFIG.song) song.play().catch(() => {}); };
+function startMusic() { musicWanted = true; if (!userPaused) playSong(); }
+["pointerup", "keydown"].forEach(ev => document.addEventListener(ev, e => {
+  if (!CONFIG.song || e.target.closest?.("#music") || !song.paused || userPaused) return;
+  if (musicWanted) playSong();
+  else {                       // tapped before the home page: unlock silently
+    song.muted = true;
+    song.play().then(() => { if (!musicWanted) { song.pause(); song.currentTime = 0; } song.muted = false; })
+      .catch(() => { song.muted = false; });
+  }
+}, true));
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) song.pause();
+  else if (musicWanted && !userPaused) playSong();
+});
 
 function runIntro() {
   stopIntro(); introTimers.forEach(clearTimeout); introTimers = [];
@@ -343,7 +419,7 @@ function runIntro() {
     () => { $("intro").scrollTop = $("intro").scrollHeight; },
     () => later(() => {
       $("intro-card").classList.add("leave");
-      later(() => $("intro").classList.add("done"), 800);
+      later(() => { $("intro").classList.add("done"); startMusic(); }, 800);
     }, 2000));
 }
 
@@ -536,6 +612,7 @@ function openGallery() { $("gallery").classList.add("show"); showList(false); se
 function goHome() { $("gallery").classList.remove("show"); closeMail(); }
 
 const actions = {
+  music: () => { musicWanted = true; userPaused = !song.paused; userPaused ? song.pause() : playSong(); },
   menu: () => document.body.classList.toggle("menu-open"),
   home: () => { closeMenu(); goHome(); },
   gallery: () => { closeMenu(); closeMail(); openGallery(); },
