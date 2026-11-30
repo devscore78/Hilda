@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Birthday!</title>
+
+<!-- SHARE PREVIEW (Open Graph)
+     Link-preview bots do NOT run JavaScript, so these must be typed here.
+     Replace https://YOUR-DOMAIN.com with your real web address. -->
+<meta name="description" content="A little birthday surprise, made just for you.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Happy Birthday!">
+<meta property="og:description" content="A little birthday surprise, made just for you.">
+<meta property="og:url" content="https://YOUR-DOMAIN.com/">
+<meta property="og:image" content="https://YOUR-DOMAIN.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Happy Birthday">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://YOUR-DOMAIN.com/og-image.jpg">
+<meta name="theme-color" content="#EEE8DF">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#EEE8DF; --beige:#C4BCB0; --ocean:#2C365A; --cyan:#00FFFF;
+  --glass:rgba(255,255,255,.55); --glass-line:rgba(255,255,255,.7);
+  --safe-t:env(safe-area-inset-top,0px); --safe-b:env(safe-area-inset-bottom,0px);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{font-family:'Inter',sans-serif;background:var(--cream);color:var(--ocean)}
+h1,h2,h3{font-family:'Playfair Display',serif}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.screen{position:fixed;inset:0}
+.no-bar{scrollbar-width:none;-ms-overflow-style:none}
+.no-bar::-webkit-scrollbar{display:none}
+.icon-btn{width:44px;height:44px;display:grid;place-items:center;border-radius:50%}
+[hidden]{display:none!important}
+
+/* 1. Loader */
+#loader{z-index:900;background:#000;display:flex;flex-direction:column;justify-content:center;align-items:center;transition:transform .9s ease,visibility 0s .9s}
+#loader.done{transform:translateY(-100%);visibility:hidden}
+.track{width:min(60%,420px);height:4px;background:#222;border-radius:2px}
+.fill{height:100%;width:0;background:var(--cyan);box-shadow:0 0 10px var(--cyan);border-radius:2px}
+#loader-text{color:var(--cyan);font-size:.8rem;letter-spacing:2px;margin-top:12px}
+
+/* 2. Intro: square card that grows taller when the text is long */
+#intro{z-index:800;display:flex;padding:calc(32px + var(--safe-t)) 28px calc(32px + var(--safe-b));overflow-y:auto;
+  background:linear-gradient(135deg,var(--cream) 50%,var(--ocean) 50%);transition:opacity .8s,visibility .8s}
+#intro.done{opacity:0;visibility:hidden}
+.intro-card{margin:auto;width:min(100%,340px);aspect-ratio:1/1;height:max-content;min-height:min(340px,calc(100vw - 56px));
+  background:var(--beige);border-radius:6px;padding:32px;text-align:left;box-shadow:0 20px 50px rgba(0,0,0,.2);
+  display:flex;flex-direction:column;justify-content:center;transition:transform .8s,opacity .8s}
+.intro-card.leave{transform:translateX(-150%);opacity:0}
+.intro-card h2{font-size:clamp(1.5rem,7vw,2rem);font-style:italic;line-height:1.4;overflow-wrap:anywhere;white-space:pre-wrap}
+.cursor::after{content:'';display:inline-block;width:2px;height:1em;margin-left:2px;background:currentColor;vertical-align:-.12em;animation:blink .7s infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* 3. Home */
+#home{display:flex;flex-direction:column;overflow-y:auto;background:linear-gradient(rgba(238,232,223,var(--fade)),rgba(238,232,223,var(--fade))),var(--home-photo) center/cover}
+.header{margin:calc(16px + var(--safe-t)) 16px 0;padding:8px 10px;border:1px solid var(--ocean);border-radius:12px;background:var(--cream);display:flex;justify-content:space-between;align-items:center;gap:8px;flex:none}
+.header>div{display:flex;align-items:center;gap:10px;min-width:0}
+.header-label{font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;line-height:1.3}
+#friend{font:italic clamp(20px,6vw,28px) 'Playfair Display',serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:2px}
+.hero{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;padding:24px clamp(24px,7vw,80px)}
+.hero h1{font-size:clamp(5rem,min(36vw,26vh),11rem);line-height:1}
+.hero h3{font-size:clamp(1.5rem,7vw,2.4rem);font-weight:400}
+.bottom{flex:none;min-height:25%;background:var(--ocean);display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px clamp(24px,7vw,50px) calc(20px + var(--safe-b))}
+.bottom h2{color:var(--cream);font-size:14px;font-weight:400;letter-spacing:3px;text-transform:uppercase}
+.magic{width:54px;height:54px;flex:none;border-radius:50%;background:var(--beige);display:grid;place-items:center;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(196,188,176,.7)}70%{box-shadow:0 0 0 16px rgba(196,188,176,0)}100%{box-shadow:0 0 0 0 rgba(196,188,176,0)}}
+
+/* Drawer (sits above every screen) */
+#scrim{z-index:600;background:rgba(0,0,0,.25);opacity:0;visibility:hidden;transition:.3s}
+#drawer{position:fixed;z-index:610;top:0;right:0;bottom:0;width:min(270px,80vw);background:var(--cream);padding:calc(16px + var(--safe-t)) 28px;display:flex;flex-direction:column;gap:12px;transform:translateX(105%);visibility:hidden;transition:.35s}
+.menu-open #scrim{opacity:1;visibility:visible}
+.menu-open #drawer{transform:none;visibility:visible}
+#drawer .icon-btn{align-self:flex-end;margin:0 -10px 20px 0}
+.nav{font-size:1.15rem;text-align:left;padding:12px 0;border-bottom:1px solid var(--beige)}
+
+/* 4. Envelope + letter */
+#mail{z-index:500;background:rgba(44,54,90,.94);display:none;place-items:center;overflow:hidden}
+#mail.show{display:grid}
+#mail-close{position:absolute;z-index:5;top:calc(12px + var(--safe-t));right:12px;color:var(--cream)}
+.envelope{grid-area:1/1;position:relative;width:min(300px,82vw);aspect-ratio:3/2;perspective:900px;transition:transform .8s,opacity .8s}
+.env-back,.env-front,.env-flap,.env-paper{position:absolute;inset:0}
+.env-back{background:#d9d3c8;border-radius:8px;box-shadow:0 15px 35px rgba(0,0,0,.35)}
+.env-paper{inset:10% 5% 8%;background:#fffdf8;z-index:1;transition:transform .8s ease .5s}
+.env-front{z-index:2;background:#f4f1ea;border-radius:0 0 8px 8px;clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%)}
+.env-flap{z-index:3;height:60%;background:#e8e4dc;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .6s,z-index 0s .3s}
+.seal{position:absolute;z-index:4;left:50%;top:58%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:#a31621;color:#fff;font-size:.65rem;font-weight:700;box-shadow:0 4px 10px rgba(0,0,0,.3);transition:opacity .4s}
+.seal::before{content:'';position:absolute;inset:-4px;border-radius:50%;border:2px solid transparent;border-top-color:var(--cyan)}
+.ringing .seal::before{animation:ring 1s linear forwards}
+@keyframes ring{to{transform:rotate(360deg) scale(2);opacity:0}}
+.opened .env-flap{transform:rotateX(180deg);z-index:0}
+.opened .env-paper{transform:translateY(-65%)}
+.opened .seal{opacity:0;pointer-events:none}
+.unrolled .envelope{transform:translateY(70vh);opacity:0;pointer-events:none}
+.sheet{grid-area:1/1;z-index:4;width:min(440px,calc(100vw - 40px));height:min(640px,calc(100vh - 140px));height:min(640px,calc(100dvh - 140px));min-height:0;background:#fffdf8;border-radius:6px;box-shadow:0 25px 60px rgba(0,0,0,.4);
+  clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path 1.1s ease,visibility 0s 1.1s;display:flex;padding:24px 0}
+.unrolled .sheet{clip-path:inset(0);visibility:visible;transition:clip-path 1.1s ease}
+.sheet-scroll{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:8px 28px;touch-action:pan-y}
+#letter{font:italic clamp(1.05rem,4.6vw,1.25rem)/1.8 'Playfair Display',serif;white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* 5. Gallery */
+#gallery{z-index:400;display:none;flex-direction:column;background:linear-gradient(135deg,var(--cream) 50%,var(--ocean) 50%);padding:var(--safe-t) 0 var(--safe-b)}
+#gallery.show{display:flex}
+.glass{background:var(--glass);border:1px solid var(--glass-line);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);box-shadow:0 8px 28px rgba(20,25,45,.18)}
+.g-top{flex:none;display:flex;align-items:center;justify-content:space-between;margin:12px 14px 0;padding:4px 6px;border-radius:30px}
+.g-title{font-weight:600;font-size:.95rem;display:flex;align-items:center;gap:6px}
+#year-box{align-self:center;flex:none;margin-top:14px;padding:0 14px;border-radius:24px}
+#month-title{margin:0 auto;padding-right:0;text-transform:uppercase;letter-spacing:.5px}
+#year{appearance:none;-webkit-appearance:none;background:transparent;border:0;font-weight:700;text-align:center;cursor:pointer;padding:8px 2px}
+.view{flex:1;min-height:0}
+#cards-view{--w:min(70vw,320px,calc((100vh - 290px) * .68));display:flex;align-items:center}
+@supports (height:100dvh){#cards-view{--w:min(70vw,320px,calc((100dvh - 290px) * .68))}}
+#carousel{width:100%;display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px calc(50% - var(--w) / 2)}
+#carousel::before,#carousel::after{content:'';flex:0 0 0}
+#carousel::before{margin-right:-20px}#carousel::after{margin-left:-20px}
+.card{flex:0 0 var(--w);height:calc(var(--w) / .68);scroll-snap-align:center;position:relative;border-radius:10px;overflow:hidden;background:var(--beige);color:#fff;box-shadow:0 12px 30px rgba(0,0,0,.25);transition:transform .3s,opacity .3s;transform:scale(.94);opacity:.8}
+.card.on{transform:none;opacity:1}
+.card img,.row img{width:100%;height:100%;object-fit:cover;display:block}
+.card::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(0,0,0,.35),transparent 30%,transparent 70%,rgba(0,0,0,.45))}
+.c-date,.c-count,.c-more,.c-caption{position:absolute;z-index:1}
+.c-date{top:16px;left:20px;text-align:center;line-height:1}
+.c-date b{display:block;font-weight:200;font-size:3.4rem}
+.c-date span{font-size:1.15rem;font-weight:300;letter-spacing:1px}
+.c-caption{left:18px;right:18px;bottom:48px;font-size:.8rem}
+.c-count{left:18px;bottom:16px;font-size:.7rem;font-weight:600}
+.c-count i{display:block;width:60px;height:2px;margin-top:5px;background:rgba(255,255,255,.35)}
+.c-count em{display:block;height:100%;background:#fff}
+.c-more{right:6px;bottom:6px;color:#fff;font-size:1.5rem}
+.missing{height:100%;display:grid;place-items:center;text-align:center;padding:12px;font-size:.75rem;color:var(--ocean);overflow-wrap:anywhere;background:var(--beige)}
+#list-view{overflow-y:auto;padding:16px 16px 24px}
+.list-inner{max-width:480px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+#search{width:100%;padding:12px 18px;border-radius:24px;font-size:16px;outline-offset:2px}
+.row{display:grid;grid-template-columns:76px 1fr;min-height:124px;border-radius:6px;overflow:hidden;text-align:left;width:100%}
+.row-date{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.row-date b{font-size:1.9rem;line-height:1}
+.row-date small{font-size:.65rem;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.sunday .row-date{color:#e0407f}
+.row-media{height:124px;min-width:0}
+.note{padding:20px;background:rgba(255,255,255,.65);font-size:.8rem;line-height:1.6;align-self:stretch}
+.note::before{content:'\201C';display:block;font:2rem/.7 'Playfair Display',serif;opacity:.35}
+.note strong{display:block;font-size:.95rem}
+.g-footer{flex:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 20px 20px;width:100%;max-width:520px;margin:0 auto}
+.pill{display:flex;align-items:center;gap:10px;padding:8px 18px;border-radius:30px;min-width:0}
+.pill small{display:block;font-size:.6rem;letter-spacing:1px;opacity:.7}
+.pill b{display:block;font-size:.75rem;white-space:nowrap}
+.actions{display:flex;gap:10px}
+.actions .icon-btn{width:50px;height:50px;background:rgba(30,30,40,.55);border-color:rgba(255,255,255,.45);color:#fff}
+#toast{position:fixed;z-index:700;left:50%;bottom:calc(100px + var(--safe-b));transform:translateX(-50%);width:max-content;max-width:85vw;background:#111;color:#fff;padding:10px 16px;border-radius:20px;font-size:.8rem;opacity:0;pointer-events:none;transition:opacity .3s}
+#toast.show{opacity:.95}
+
+@media (min-width:800px){.hero{padding-left:10vw}}
+@media (max-height:520px){
+  .hero{padding-block:8px}.hero h1{font-size:4rem}.bottom{padding-block:14px}
+  .sheet{height:calc(100vh - 80px);height:calc(100dvh - 80px)}
+  #cards-view{--w:min(40vw,calc((100vh - 210px) * .68))}
+  .c-date b{font-size:2rem}.c-caption{display:none}
+  .g-footer{padding-block:4px 8px}
+  .g-top{margin-top:6px}#year-box{margin-top:4px}#year{padding-block:2px}
+}
+</style>
+</head>
+<body>
+
+<div id="loader" class="screen">
+  <div class="track"><div class="fill" id="fill"></div></div>
+  <div id="loader-text">LOADING 0%</div>
+</div>
+
+<div id="intro" class="screen no-bar">
+  <div class="intro-card" id="intro-card"><h2><span id="typed" class="cursor"></span></h2></div>
+</div>
+
+<main id="home" class="screen no-bar">
+  <header class="header">
+    <div>
+      <button class="icon-btn" data-act="replay" aria-label="Replay intro"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
+      <div class="header-label" id="label"></div>
+    </div>
+    <div>
+      <div id="friend"></div>
+      <button class="icon-btn" data-act="menu" aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </header>
+  <section class="hero"><h1 id="day"></h1><h3 id="month"></h3></section>
+  <footer class="bottom">
+    <h2 id="greeting"></h2>
+    <button class="magic" data-act="message" aria-label="Open your message"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></button>
+  </footer>
+</main>
+
+<section id="gallery" class="screen">
+  <div class="g-top glass">
+    <button class="icon-btn" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
+    <button class="icon-btn" data-act="search" aria-label="Search photos"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+    <div class="g-title" id="month-title" hidden></div>
+    <button class="icon-btn" data-act="menu" aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M8 12h12M4 17h16"/></svg></button>
+  </div>
+  <label class="g-title glass" id="year-box"><select id="year" aria-label="Choose year"></select><svg viewBox="0 0 24 24" style="width:16px"><path d="m6 9 6 6 6-6"/></svg></label>
+  <div class="view" id="cards-view"><div id="carousel" class="no-bar"></div></div>
+  <div class="view no-bar" id="list-view" hidden>
+    <div class="list-inner">
+      <input id="search" class="glass" type="search" placeholder="Search captions or dates" hidden>
+      <div class="list-inner" id="list"></div>
+    </div>
+  </div>
+  <div class="g-footer">
+    <div class="pill glass">
+      <svg viewBox="0 0 24 24"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8M4 16s.5-1 2-1 2.500 2 4 2 2.500-2 4-2 2.500 2 4 2 2-1 2-1M2 21h20M7 8v2M12 8v2M17 8v2M7 4h.01M12 4h.01M17 4h.01"/></svg>
+      <div><small>TODAY</small><b id="today"></b></div>
+    </div>
+    <div class="actions">
+      <button class="icon-btn glass" data-act="download" aria-label="Download this photo"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></button>
+      <button class="icon-btn glass" data-act="toggle" aria-label="Switch between cards and calendar list"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<div id="mail" class="screen" role="dialog" aria-label="Your message">
+  <button class="icon-btn" id="mail-close" data-act="close-mail" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <div class="envelope">
+    <div class="env-back"></div><div class="env-paper"></div><div class="env-front"></div><div class="env-flap"></div>
+    <button class="seal" data-act="seal">Click</button>
+  </div>
+  <div class="sheet"><div class="sheet-scroll no-bar" id="sheet-scroll"><p id="letter"></p></div></div>
+</div>
+
+<div id="scrim" class="screen" data-act="menu"></div>
+<nav id="drawer">
+  <button class="icon-btn" data-act="menu" aria-label="Close menu"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <button class="nav" data-act="home">Home</button>
+  <button class="nav" data-act="gallery">Gallery</button>
+  <button class="nav" data-act="message">Message</button>
+</nav>
+<div id="toast" role="status"></div>
+
+<script>
+/* =====================================================
+   EDIT ONLY THIS BLOCK
+   ===================================================== */
+const CONFIG = {
+  name: "Friend",
+  birthday: { month: 11, day: 30 },
+  headerLabel: ["HAPPY", "BIRTHDAY"],
+  greeting: "Happy Birthday to you",
+  introText: "Dear, we are coming to redefine style",
+  message: "Write your special birthday message here.\n\nMake it heartfelt and personal. It can be as long as you like.",
+  homeBackground: "images/photo3.jpg",
+  backgroundFade: 0.6,   // 0 = photo fully clear, 1 = hidden under cream
+  loadingSeconds: 5,
+
+  // Put your pictures in an "images" folder next to this file.
+  // date: "YYYY-MM-DD", or leave "" to use today's date.
+  photos: [
+    { src: "images/photo1.jpg", date: "", caption: "Memory one" },
+    { src: "images/photo2.jpg", date: "", caption: "Memory two" },
+    { src: "images/photo3.jpg", date: "", caption: "Memory three" },
+    { src: "images/photo4.jpg", date: "", caption: "Memory four" },
+    { src: "images/photo5.jpg", date: "", caption: "Memory five" },
+    { src: "images/photo6.jpg", date: "", caption: "Memory six" }
+  ],
+
+  // Optional quote card in the calendar list. Use [] to remove it.
+  notes: [ { date: "", title: "Happy birthday.", text: "Here is to another beautiful year." } ]
+};
+/* ===================================================== */
+
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+const pad = n => String(n).padStart(2, "0");
+const iso = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parseDate = s => { if (!s) return new Date(); const [y,m,d] = s.split("-").map(Number); return new Date(y, m-1, d); };
+const fmt = (d, o) => d.toLocaleDateString("en-GB", o);
+const slug = s => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "") || "photo";
+
+const photos = CONFIG.photos.map((p, i) => ({ ...p, n: i + 1, when: parseDate(p.date), blob: null }));
+let shown = [], current = 0;
+
+/* ---------- Text from config ---------- */
+const bday = new Date(2000, CONFIG.birthday.month - 1, CONFIG.birthday.day);
+document.title = `Happy Birthday, ${CONFIG.name}!`;
+$("friend").textContent = CONFIG.name;
+CONFIG.headerLabel.forEach((t, i) => { if (i) $("label").append(el("br")); $("label").append(t); });
+$("greeting").textContent = CONFIG.greeting;
+$("day").textContent = CONFIG.birthday.day;
+$("month").textContent = fmt(bday, { month: "long" });
+$("home").style.setProperty("--home-photo", `url("${CONFIG.homeBackground}")`);
+$("home").style.setProperty("--fade", CONFIG.backgroundFade);
+
+function showToday() {
+  $("today").textContent = fmt(new Date(), { day: "2-digit", month: "short", year: "numeric" }).toUpperCase();
+}
+showToday();
+setInterval(showToday, 60000);
+
+/* ---------- Typewriter ---------- */
+function typeInto(node, text, speed, onStep, onDone) {
+  const chars = Array.from(text);
+  let i = 0, timer;
+  node.textContent = "";
+  node.classList.add("cursor");
+  (function step() {
+    if (i < chars.length) {
+      node.textContent += chars[i++];
+      onStep && onStep();
+      timer = setTimeout(step, speed);
+    } else {
+      node.classList.remove("cursor");
+      onDone && onDone();
+    }
+  })();
+  return () => clearTimeout(timer);
+}
+
+/* ---------- Loader and intro ---------- */
+let introTimers = [], stopIntro = () => {};
+const later = (fn, ms) => introTimers.push(setTimeout(fn, ms));
+
+function runLoader() {
+  const total = CONFIG.loadingSeconds * 1000, start = performance.now();
+  (function tick(now) {
+    const pct = Math.min(100, Math.max(0, Math.round((now - start) / total * 100)));
+    $("fill").style.width = pct + "%";
+    $("loader-text").textContent = `LOADING ${pct}%`;
+    if (pct < 100) requestAnimationFrame(tick);
+    else { $("loader").classList.add("done"); runIntro(); }
+  })(start);
+}
+
+function runIntro() {
+  stopIntro(); introTimers.forEach(clearTimeout); introTimers = [];
+  $("intro").classList.remove("done");
+  $("intro-card").classList.remove("leave");
+  $("intro").scrollTop = 0;
+  stopIntro = typeInto($("typed"), CONFIG.introText, 80,
+    () => { $("intro").scrollTop = $("intro").scrollHeight; },
+    () => later(() => {
+      $("intro-card").classList.add("leave");
+      later(() => $("intro").classList.add("done"), 800);
+    }, 2000));
+}
+
+/* ---------- Envelope and letter ---------- */
+let mailTimers = [], stopLetter = () => {}, follow = true;
+const mail = $("mail"), scroller = $("sheet-scroll");
+
+function openMail() {
+  closeMail();
+  mail.classList.add("show");
+}
+function closeMail() {
+  mailTimers.forEach(clearTimeout); mailTimers = [];
+  stopLetter();
+  mail.className = "screen";
+  $("letter").textContent = "";
+  $("letter").classList.remove("cursor");
+  scroller.scrollTop = 0;
+}
+function breakSeal() {
+  if (mail.classList.contains("ringing")) return;
+  mail.classList.add("ringing");
+  const at = (fn, ms) => mailTimers.push(setTimeout(fn, ms));
+  at(() => mail.classList.add("opened"), 900);
+  at(() => mail.classList.add("unrolled"), 2200);
+  at(() => {
+    follow = true;
+    stopLetter = typeInto($("letter"), CONFIG.message, 45,
+      () => { if (follow) scroller.scrollTop = scroller.scrollHeight; });
+  }, 3300);
+}
+// Stop auto-scrolling when the reader scrolls; resume at the bottom.
+["touchstart", "wheel", "pointerdown"].forEach(ev => scroller.addEventListener(ev, () => follow = false, { passive: true }));
+scroller.addEventListener("scroll", () => {
+  if (scroller.scrollHeight - scroller.scrollTop - scroller.clientHeight < 8) follow = true;
+}, { passive: true });
+
+/* ---------- Gallery ---------- */
+function picture(p) {
+  const img = new Image();
+  img.alt = p.caption || `Photo ${p.n}`;
+  img.onerror = () => img.replaceWith(el("div", "missing", `Add ${p.src}`));
+  img.src = p.src;
+  return img;
+}
+
+function renderCards() {
+  const box = $("carousel");
+  box.replaceChildren();
+  shown.forEach((p, i) => {
+    const card = el("article", "card");
+    const date = el("div", "c-date");
+    date.append(el("b", "", p.when.getDate()), el("span", "", fmt(p.when, { month: "short" }).toUpperCase()));
+    const count = el("div", "c-count", `${i+1} / ${shown.length}`);
+    const bar = el("i"), done = el("em");
+    done.style.width = ((i+1) / shown.length * 100) + "%";
+    bar.append(done); count.append(bar);
+    const more = el("button", "icon-btn c-more", "⋮");
+    more.setAttribute("aria-label", "Download this photo");
+    more.onclick = () => download(p);
+    card.append(picture(p), date, el("div", "c-caption", p.caption), count, more);
+    box.append(card);
+  });
+  box.scrollLeft = 0;
+  setCurrent(0);
+}
+
+function setCurrent(i) {
+  current = i;
+  [...$("carousel").children].forEach((c, k) => c.classList.toggle("on", k === i));
+  if (shown[i]) prepare(shown[i]);
+}
+
+$("carousel").addEventListener("scroll", () => {
+  const box = $("carousel"), mid = box.getBoundingClientRect().left + box.clientWidth / 2;
+  let best = 0, dist = Infinity;
+  [...box.children].forEach((c, i) => {
+    const r = c.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - mid);
+    if (d < dist) { dist = d; best = i; }
+  });
+  if (best !== current) setCurrent(best);
+}, { passive: true });
+
+function renderList() {
+  const q = $("search").value.trim().toLowerCase(), year = Number($("year").value);
+  const items = [...shown, ...CONFIG.notes.map(n => ({ ...n, when: parseDate(n.date) })).filter(n => n.when.getFullYear() === year)]
+    .filter(x => `${x.caption || ""} ${x.title || ""} ${x.text || ""} ${fmt(x.when, { dateStyle: "long" })}`.toLowerCase().includes(q))
+    .sort((a, b) => b.when - a.when);
+  $("list").replaceChildren(...items.map(x => {
+    const row = el(x.src ? "button" : "div", "row glass" + (x.when.getDay() === 0 ? " sunday" : ""));
+    const date = el("div", "row-date");
+    date.append(el("b", "", x.when.getDate()), el("small", "", fmt(x.when, { weekday: "short" })));
+    row.append(date);
+    if (x.src) {
+      const media = el("div", "row-media");
+      media.append(picture(x));
+      row.append(media);
+      row.setAttribute("aria-label", `Open ${x.caption || "photo"}`);
+      row.onclick = () => {
+        showList(false);
+        const i = shown.findIndex(p => p.n === x.n);
+        $("carousel").children[i].scrollIntoView({ inline: "center", block: "nearest" });
+        setCurrent(i);
+      };
+    } else {
+      const note = el("div", "note");
+      note.append(el("strong", "", x.title), x.text);
+      row.append(note);
+    }
+    return row;
+  }));
+  if (!items.length) $("list").append(el("div", "note", "Nothing found."));
+}
+
+function showList(on, withSearch = false) {
+  $("list-view").hidden = !on;
+  $("cards-view").hidden = on;
+  $("search").hidden = !withSearch;
+  document.querySelector('[data-act="back"]').hidden = !on;
+  document.querySelector('[data-act="search"]').hidden = on;
+  $("year-box").hidden = on;
+  $("month-title").hidden = !on;
+  const first = shown[current];
+  $("month-title").textContent = first ? `${fmt(first.when, { month: "long" })} / ${first.when.getFullYear()}` : $("year").value;
+  if (!withSearch) $("search").value = "";
+  if (on) renderList();
+  if (withSearch) $("search").focus();
+}
+
+function chooseYear() {
+  shown = photos.filter(p => p.when.getFullYear() === Number($("year").value));
+  renderCards();
+  if (!$("list-view").hidden) renderList();
+}
+[...new Set(photos.map(p => p.when.getFullYear()))].sort((a, b) => b - a)
+  .forEach(y => $("year").append(new Option(y, y)));
+$("year").onchange = chooseYear;
+$("search").oninput = renderList;
+chooseYear();
+
+/* ---------- Download ---------- */
+// The file is fetched ahead of time so phones allow the save/share sheet on tap.
+async function prepare(p) {
+  if (p.blob || p.loading || location.protocol === "file:") return;
+  p.loading = true;
+  try { const r = await fetch(p.src); if (r.ok) p.blob = await r.blob(); } catch (e) {}
+  p.loading = false;
+}
+
+function fileName(p) {
+  const ext = (p.src.split("?")[0].match(/\.(jpe?g|png|webp|gif)$/i) || [".jpg"])[0].toLowerCase();
+  return `${slug(CONFIG.name)}-birthday-${p.n}-${iso(new Date())}${ext}`;   // today's date, set at tap time
+}
+
+function saveLink(href, name) {
+  const a = el("a"); a.href = href; a.download = name;
+  document.body.append(a); a.click(); a.remove();
+}
+
+async function download(p) {
+  if (!p) return toast("No photo to download");
+  if (location.protocol === "file:") return toast("Downloading works once the page is online or on a local server");
+  if (!p.blob) {
+    await prepare(p);
+    if (!p.blob) return toast(`Photo not ready. Check ${p.src}`);
+  }
+  const name = fileName(p);
+  const file = new File([p.blob], name, { type: p.blob.type });
+  if (matchMedia("(pointer: coarse)").matches && navigator.canShare && navigator.canShare({ files: [file] })) {
+    try { await navigator.share({ files: [file] }); return; }
+    catch (e) { if (e.name === "AbortError") return; }
+  }
+  const url = URL.createObjectURL(p.blob);
+  saveLink(url, name);
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+  toast("Download started");
+}
+
+let toastTimer;
+function toast(msg) {
+  $("toast").textContent = msg;
+  $("toast").classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $("toast").classList.remove("show"), 3000);
+}
+
+/* ---------- Buttons ---------- */
+const closeMenu = () => document.body.classList.remove("menu-open");
+function openGallery() { $("gallery").classList.add("show"); showList(false); setCurrent(current); }
+function goHome() { $("gallery").classList.remove("show"); closeMail(); }
+
+const actions = {
+  menu: () => document.body.classList.toggle("menu-open"),
+  home: () => { closeMenu(); goHome(); },
+  gallery: () => { closeMenu(); closeMail(); openGallery(); },
+  message: () => { closeMenu(); openMail(); },
+  replay: runIntro,
+  seal: breakSeal,
+  "close-mail": closeMail,
+  back: () => showList(false),
+  search: () => showList(true, true),
+  toggle: () => showList($("list-view").hidden),
+  download: () => download(shown[current])
+};
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-act]");
+  if (t) actions[t.dataset.act]();
+  else if (e.target === mail) closeMail();
+});
+document.addEventListener("keydown", e => {
+  if (e.key !== "Escape") return;
+  if (document.body.classList.contains("menu-open")) closeMenu();
+  else if (mail.classList.contains("show")) closeMail();
+  else goHome();
+});
+
+runLoader();
+</script>
+</body>
+</html>
