@@ -7,13 +7,17 @@
 
   <meta property="og:title" content="Birthday" />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="hildas-birthday.netlify.app" />
-  <meta property="og:image" content="hildas-birthday.netlify.app/share.jpeg" />
+  <meta property="og:url" content="https://hildas-birthday.netlify.app/" />
+  <meta property="og:image" content="https://hildas-birthday.netlify.app/share.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1080" />
+  <meta property="og:image:height" content="1080" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta property="og:description" content="A little birthday surprise, made just for Hilda." />
-  <meta property="og:site_name" content="Your Brand or Site Name" />
   <meta property="og:locale" content="en_US" />
 
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@200;300;400;500;600;700&family=Arvo:wght@700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
 <style>
 :root{
   --cream:#EEE8DF; --beige:#C4BCB0; --ocean:#2C365A; --cyan:#00FFFF;
@@ -203,6 +207,11 @@ svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.8;fill:none;stroke
 #hint{left:20px;right:20px;margin:0 auto;max-width:440px;bottom:calc(18px + var(--safe-b));font-size:.9rem;line-height:1.5;text-align:center}
 .done #mail-menu,.done #hint{visibility:visible}
 @media (max-height:520px){.sheet{height:calc(100vh - 140px);height:calc(100dvh - 140px)}#hint{bottom:8px;font-size:.75rem}}
+/* Credit line */
+.bottom{position:relative}
+.credit{position:absolute;left:12px;right:12px;bottom:calc(12px + var(--safe-b));display:flex;justify-content:center;align-items:center;gap:8px;color:var(--cream);font-size:.72rem;letter-spacing:.5px;text-decoration:none;opacity:.85;white-space:nowrap}
+.credit i{font-size:1.05rem}
+@media (max-height:700px){.bottom{padding-bottom:calc(40px + var(--safe-b))}}
 </style>
 </head>
 <body>
@@ -239,6 +248,7 @@ svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.8;fill:none;stroke
   <section class="hero"><div class="portrait" role="img" aria-label="Birthday photo"></div><div class="date"><h1 id="day"></h1><h3 id="month"></h3></div></section>
   <footer class="bottom">
     <h2 id="greeting"></h2>
+    <a class="credit" id="credit" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span id="credit-text"></span></a>
     <button class="magic" data-act="message" aria-label="Open your message"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></button>
   </footer>
 </main>
@@ -312,6 +322,8 @@ const CONFIG = {
   However the years and the miles may run,
   We adore you, today and in all days to come.
   We \u2764\uFE0F HILDA`,
+  madeBy: "@Techprotocol",
+  whatsapp: "",   // number with country code, digits only
   menuHint: "Tap the three lines ☰ at the top right, then choose Gallery to see your photos.",
   homeBackground: "images/photo2.jpg",
   backgroundFade: 0.6,   // 0 = photo fully clear, 1 = hidden under cream
@@ -358,6 +370,8 @@ $("friend").textContent = CONFIG.name;
 CONFIG.headerLabel.forEach((t, i) => { if (i) $("label").append(el("br")); $("label").append(t); });
 $("greeting").textContent = CONFIG.greeting;
 $("hint").textContent = CONFIG.menuHint;
+$("credit-text").textContent = `© ${new Date().getFullYear()} Made by ${CONFIG.madeBy}`;
+if (CONFIG.whatsapp) $("credit").href = `https://wa.me/${CONFIG.whatsapp.replace(/\D/g, "")}`;
 $("day").textContent = CONFIG.birthday.day;
 $("month").textContent = fmt(bday, { month: "long" });
 $("home").style.setProperty("--home-photo", `url("${CONFIG.homeBackground}")`);
