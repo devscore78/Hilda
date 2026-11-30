@@ -1,3 +1,24 @@
+Here is the complete, updated HTML file. 
+
+I have reviewed your file explorer screenshot and the code. I noticed that in your screenshot you have `song.m4a`, but your code was looking for `audio/song.mp3`. I have updated the code to use `audio/song.m4a` so your music works correctly. 
+
+I also noticed you have `card-frame.jpg` in your root folder (not inside `images/`), and the code already correctly points to `"card-frame.jpg"`. 
+
+**Here is what you are using from your screenshot:**
+*   `audio/song.m4a` (Used for background music)
+*   `apple-touch-icon.png` (Used for iOS home screen icon)
+*   `card-frame.jpg` (Used as the background for the downloadable birthday card)
+*   `favicon.png` (Used for browser tab icon)
+*   `images/photo1.jpg` through `photo6.jpg` (You need to make sure these exist inside your `images` folder)
+*   `index.html` (This file)
+*   `manifest.json` (Used for PWA/Web App configuration)
+*   `share-wide.jpg` (Used for social media sharing previews)
+
+*(Note: `icon-192.png` and `icon-512.png` are usually referenced inside your `manifest.json` file, so you should keep them. `README.md` is just a text file and is ignored by the code.)*
+
+Here is the fully updated code. **Replace everything in your `index.html` with this:**
+
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -217,6 +238,20 @@ svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.8;fill:none;stroke
 .credit{position:absolute;left:12px;right:12px;bottom:calc(12px + var(--safe-b));display:flex;justify-content:center;align-items:center;gap:8px;color:var(--cream);font-size:.72rem;letter-spacing:.5px;text-decoration:none;opacity:.85;white-space:nowrap}
 .credit i{font-size:1.05rem}
 @media (max-height:700px){.bottom{padding-bottom:calc(40px + var(--safe-b))}}
+/* Download card button, shown when the letter is finished */
+.sheet{height:min(640px,calc(100vh - 270px));height:min(640px,calc(100dvh - 270px))}
+#card-btn{position:absolute;z-index:6;left:0;right:0;margin:0 auto;width:max-content;max-width:calc(100% - 32px);bottom:calc(70px + var(--safe-b));display:flex;align-items:center;gap:10px;padding:12px 22px;border-radius:30px;background:var(--cream);color:var(--ocean);font-weight:600;font-size:.9rem;visibility:hidden}
+.done #card-btn{visibility:visible}
+@media (max-height:520px){.sheet{height:calc(100vh - 180px);height:calc(100dvh - 180px)}#card-btn{bottom:42px;padding:7px 16px;font-size:.8rem}}
+/* Two-line credit: "Made by" first, copyright below */
+.credit{flex-direction:column;gap:2px;line-height:1.5}
+.credit a{color:inherit;text-decoration:none;display:inline-block;padding:3px 2px}
+.credit a span{text-decoration:underline;text-underline-offset:3px}
+.credit i{vertical-align:-1px}
+.bottom{padding-bottom:calc(64px + var(--safe-b))}
+.credit{bottom:calc(8px + var(--safe-b))}
+@media (max-height:700px){.bottom{padding-bottom:calc(62px + var(--safe-b))}}
+@media (max-height:520px){.bottom{padding-top:6px;padding-bottom:calc(56px + var(--safe-b))}.credit{bottom:2px;line-height:1.25}}
 </style>
 </head>
 <body>
@@ -253,7 +288,10 @@ svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.8;fill:none;stroke
   <section class="hero"><div class="portrait" role="img" aria-label="Birthday photo"></div><div class="date"><h1 id="day"></h1><h3 id="month"></h3></div></section>
   <footer class="bottom">
     <h2 id="greeting"></h2>
-    <a class="credit" id="credit" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span id="credit-text"></span></a>
+    <div class="credit">
+      <div>Made by <a id="credit" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> <span id="credit-name"></span></a></div>
+      <div id="copyright"></div>
+    </div>
     <button class="magic" data-act="message" aria-label="Open your message"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></button>
   </footer>
 </main>
@@ -289,6 +327,7 @@ svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.8;fill:none;stroke
   <button class="icon-btn" id="mail-close" data-act="close-mail" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   <button class="icon-btn" id="mail-menu" data-act="menu" aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <button id="hint" data-act="menu"></button>
+  <button id="card-btn" data-act="card"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg><span id="card-label"></span></button>
   <div class="envelope">
     <div class="env-back"></div><div class="env-paper"></div><div class="env-front"></div><div class="env-flap"></div>
     <button class="seal" data-act="seal">Click</button>
@@ -328,7 +367,9 @@ const CONFIG = {
   We adore you, today and in all days to come.
   We \u2764\uFE0F HILDA`,
   madeBy: "@Techprotocol",
-  whatsapp: "",   // number with country code, digits only
+  whatsapp: "233545395049",   // country code 233 + your number without the first 0
+  cardButton: "Download your birthday card",
+  cardFrame: "card-frame.jpg",   // flower border behind the downloaded card
   menuHint: "Tap the three lines ☰ at the top right, then choose Gallery to see your photos.",
   homeBackground: "images/photo2.jpg",
   backgroundFade: 0.6,   // 0 = photo fully clear, 1 = hidden under cream
@@ -339,7 +380,7 @@ const CONFIG = {
     "Lighting the candles…",
     "Happy birthday, Hilda. This one is all yours."
   ],
-  song: "audio/song.mp3",   // loops forever
+  song: "audio/song.m4a",   // loops forever
 
   // Put your pictures in an "images" folder next to this file.
   // date: "YYYY-MM-DD", or leave "" to use today's date.
@@ -375,7 +416,9 @@ $("friend").textContent = CONFIG.name;
 CONFIG.headerLabel.forEach((t, i) => { if (i) $("label").append(el("br")); $("label").append(t); });
 $("greeting").textContent = CONFIG.greeting;
 $("hint").textContent = CONFIG.menuHint;
-$("credit-text").textContent = `© ${new Date().getFullYear()} Made by ${CONFIG.madeBy}`;
+$("card-label").textContent = CONFIG.cardButton;
+$("credit-name").textContent = CONFIG.madeBy;
+$("copyright").textContent = `\u00A9 ${new Date().getFullYear()} Copyright`;
 if (CONFIG.whatsapp) $("credit").href = `https://wa.me/${CONFIG.whatsapp.replace(/\D/g, "")}`;
 $("day").textContent = CONFIG.birthday.day;
 $("month").textContent = fmt(bday, { month: "long" });
@@ -526,7 +569,7 @@ function breakSeal() {
   at(() => mail.classList.add("unrolled"), 2200);
   at(() => {
     follow = true;
-    stopLetter = typeInto($("letter"), CONFIG.message, 45,
+    stopLetter = typeInto($("letter"), CONFIG.message.replace(/^[ \t]+/gm, ""), 45,
       () => { if (follow) scroller.scrollTop = scroller.scrollHeight; },
       () => mail.classList.add("done"));
   }, 3300);
@@ -690,6 +733,68 @@ function toast(msg) {
   toastTimer = setTimeout(() => $("toast").classList.remove("show"), 3000);
 }
 
+/* ---------- Birthday card download ---------- */
+let cardBlob = null, cardJob = null;
+// Draws the flower frame, then writes your message on top of it
+function makeCard() {
+  if (cardJob) return cardJob;
+  cardJob = (async () => {
+    const W = 1080, H = 1620, canvas = el("canvas"), c = canvas.getContext("2d");
+    canvas.width = W; canvas.height = H;
+    const frame = new Image();
+    await new Promise((ok, fail) => { frame.onload = ok; frame.onerror = fail; frame.src = CONFIG.cardFrame; });
+    await Promise.all(["italic 34px 'Playfair Display'", "76px 'DM Serif Display'"].map(f => document.fonts.load(f))).catch(() => {});
+    c.drawImage(frame, 0, 0, W, H);
+    c.fillStyle = "#2C365A"; c.textAlign = "center"; c.textBaseline = "middle";
+
+    // Wrap long lines and shrink the text until the whole message fits
+    let size = 36, lines;
+    do {
+      size -= 1;
+      c.font = `italic ${size}px 'Playfair Display', serif`;
+      lines = [];
+      CONFIG.message.split("\n").forEach(row => {
+        let line = "";
+        row.trim().split(/\s+/).forEach(word => {
+          const next = line ? `${line} ${word}` : word;
+          if (line && c.measureText(next).width > 900) { lines.push(line); line = word; }
+          else line = next;
+        });
+        lines.push(line);
+      });
+    } while (size > 14 && lines.length * size * 1.75 > 900);
+
+    const step = size * 1.75, block = lines.length * step;
+    let y = (H - block - 200) / 2;
+    c.font = "76px 'DM Serif Display', serif";
+    c.fillText(`Happy Birthday, ${CONFIG.name}`, W / 2, y, 880);
+    c.fillStyle = "#C4BCB0"; c.fillRect(W / 2 - 55, y + 72, 110, 3);
+    c.fillStyle = "#2C365A"; c.font = `italic ${size}px 'Playfair Display', serif`;
+    y += 140;
+    lines.forEach(line => { c.fillText(line, W / 2, y, 900); y += step; });
+    c.font = "500 22px 'Inter', sans-serif";
+    c.fillText(fmt(bday, { day: "numeric", month: "long" }).toUpperCase(), W / 2, y + 36);
+
+    cardBlob = await new Promise(done => canvas.toBlob(done, "image/png"));
+  })().catch(() => { cardJob = null; });
+  return cardJob;
+}
+
+async function downloadCard() {
+  if (!cardBlob) await makeCard();
+  if (!cardBlob) return toast(`Card not ready. Check ${CONFIG.cardFrame}`);
+  const name = `${slug(CONFIG.name)}-birthday-card-${iso(new Date())}.png`;
+  const file = new File([cardBlob], name, { type: "image/png" });
+  if (matchMedia("(pointer: coarse)").matches && navigator.canShare && navigator.canShare({ files: [file] })) {
+    try { await navigator.share({ files: [file] }); return; }
+    catch (e) { if (e.name === "AbortError") return; }
+  }
+  const url = URL.createObjectURL(cardBlob);
+  saveLink(url, name);
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+  toast("Download started");
+}
+
 /* ---------- Buttons ---------- */
 const closeMenu = () => document.body.classList.remove("menu-open");
 function openGallery() { $("gallery").classList.add("show"); showList(false); setCurrent(current); }
@@ -702,7 +807,8 @@ const actions = {
   gallery: () => { closeMenu(); closeMail(); openGallery(); },
   message: () => { closeMenu(); openMail(); },
   replay: runIntro,
-  seal: breakSeal,
+  seal: () => { makeCard(); breakSeal(); },
+  card: downloadCard,
   "close-mail": closeMail,
   back: () => showList(false),
   search: () => showList(true, true),
@@ -725,3 +831,4 @@ runLoader();
 </script>
 </body>
 </html>
+```
