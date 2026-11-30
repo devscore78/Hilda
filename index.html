@@ -13,15 +13,19 @@
 <meta property="og:title" content="Happy Birthday, Hilda!">
 <meta property="og:description" content="A little birthday surprise, made just for you.">
 <meta property="og:url" content="https://hildas-birthday.netlify.app/">
-<meta property="og:image" content="https://hildas-birthday.netlify.app/og-image.jpg">
-<meta property="og:image:width" content="719">
-<meta property="og:image:height" content="950">
+<meta property="og:image" content="https://hildas-birthday.netlify.app/share.jpg">
+<meta property="og:image:secure_url" content="https://hildas-birthday.netlify.app/share.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1080">
 <meta property="og:image:alt" content="Happy Birthday">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://hildas-birthday.netlify.app/og-image.jpg">
+<meta name="twitter:title" content="Happy Birthday, Hilda!">
+<meta name="twitter:image" content="https://hildas-birthday.netlify.app/share.jpg">
 <meta name="theme-color" content="#EEE8DF">
 
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@200;300;400;500;600;700&family=Arvo:wght@700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
 <style>
 :root{
   --cream:#EEE8DF; --beige:#C4BCB0; --ocean:#2C365A; --cyan:#00FFFF;
@@ -53,7 +57,7 @@ svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.8;fill:none;stroke
 .fill{height:100%;width:0;background:var(--cream)}
 #sweet{font:italic clamp(1.05rem,4.8vw,1.4rem)/1.6 'Playfair Display',serif;max-width:420px;min-height:3.2em;transition:opacity .35s}
 #sweet.swap{opacity:0}
-#music{position:fixed;z-index:550;right:16px;bottom:calc(30% + 14px);width:44px;height:44px;border-radius:50%;background:var(--cream);border:1px solid var(--ocean);display:grid;place-items:center}
+#music{position:fixed;z-index:50;right:16px;bottom:calc(30% + 14px);width:44px;height:44px;border-radius:50%;background:var(--cream);border:1px solid var(--ocean);display:grid;place-items:center}
 #music.off::after{content:'';position:absolute;width:26px;height:2px;background:currentColor;transform:rotate(-45deg)}
 
 /* 2. Intro: square card that grows taller when the text is long */
@@ -173,8 +177,7 @@ svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.8;fill:none;stroke
 .hero .date h3{font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(2rem,min(11vw,6.5vh),3.8rem);line-height:1.1;margin-top:.1em}
 /* Wide screens: big centred photo whose colours melt into the page */
 @media (min-width:700px) and (min-aspect-ratio:1/1){
-  #home{background:var(--cream)}
-  #home::before{content:'';position:absolute;inset:-60px;z-index:-1;background:var(--home-photo) center/cover;filter:blur(45px);opacity:.45}
+  #home{background:linear-gradient(135deg,var(--cream) 60%,var(--beige))}
   .hero{position:relative;flex:1 1 0;min-height:0;padding-left:6vw}
   .portrait{display:block;position:absolute;top:8px;bottom:0;left:50%;transform:translateX(-50%);aspect-ratio:1/1;max-width:60vw;background:var(--home-photo) center top/cover;
     -webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent),linear-gradient(transparent,#000 6%);
@@ -196,6 +199,26 @@ svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.8;fill:none;stroke
   .hero .date h1{font-size:min(22vh,5rem)}
   .hero .date h3{font-size:min(8vh,2rem)}
 }
+/* Loading skeletons */
+@keyframes shimmer{to{background-position:-200% 0}}
+.shim,#home.waiting .hero::after{background:linear-gradient(100deg,#c4bcb0 30%,#eee8df 50%,#c4bcb0 70%) 0 0/200% 100%;animation:shimmer 1.3s linear infinite}
+.shim{height:100%;width:100%}
+.shim img{opacity:0}
+#home.waiting .hero{position:relative}
+#home.waiting .hero::after{content:'';position:absolute;inset:12px 18% 45%;border-radius:16px;opacity:.7}
+#home.waiting .portrait{visibility:hidden}
+/* Menu hint after the letter has been written */
+.sheet{height:min(640px,calc(100vh - 210px));height:min(640px,calc(100dvh - 210px))}
+#mail-close{right:auto;left:12px}
+#mail-menu,#hint{position:absolute;z-index:6;color:var(--cream);visibility:hidden}
+#mail-menu{top:calc(12px + var(--safe-t));right:12px;border:2px solid var(--cyan);animation:pulse 1.6s infinite}
+#hint{left:20px;right:20px;margin:0 auto;max-width:440px;bottom:calc(18px + var(--safe-b));font-size:.9rem;line-height:1.5;text-align:center}
+.done #mail-menu,.done #hint{visibility:visible}
+@media (max-height:520px){.sheet{height:calc(100vh - 140px);height:calc(100dvh - 140px)}#hint{bottom:8px;font-size:.75rem}}
+/* Credit line, bottom centre */
+.bottom{position:relative;padding-bottom:calc(44px + var(--safe-b))!important}
+.credit{position:absolute;left:12px;right:12px;bottom:calc(12px + var(--safe-b));display:flex;justify-content:center;align-items:center;gap:8px;color:var(--cream);font-size:.72rem;letter-spacing:.5px;text-decoration:none;opacity:.85;white-space:nowrap}
+.credit i{font-size:1.05rem}
 </style>
 </head>
 <body>
@@ -232,6 +255,7 @@ svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.8;fill:none;stroke
   <section class="hero"><div class="portrait" role="img" aria-label="Birthday photo"></div><div class="date"><h1 id="day"></h1><h3 id="month"></h3></div></section>
   <footer class="bottom">
     <h2 id="greeting"></h2>
+    <a class="credit" id="credit" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span id="credit-text"></span></a>
     <button class="magic" data-act="message" aria-label="Open your message"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></button>
   </footer>
 </main>
@@ -265,6 +289,8 @@ svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.8;fill:none;stroke
 
 <div id="mail" class="screen" role="dialog" aria-label="Your message">
   <button class="icon-btn" id="mail-close" data-act="close-mail" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <button class="icon-btn" id="mail-menu" data-act="menu" aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <button id="hint" data-act="menu"></button>
   <div class="envelope">
     <div class="env-back"></div><div class="env-paper"></div><div class="env-front"></div><div class="env-flap"></div>
     <button class="seal" data-act="seal">Click</button>
@@ -278,6 +304,7 @@ svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.8;fill:none;stroke
   <button class="nav" data-act="home">Home</button>
   <button class="nav" data-act="gallery">Gallery</button>
   <button class="nav" data-act="message">Message</button>
+  <button class="nav" data-act="music">Music on / off</button>
 </nav>
 <div id="toast" role="status"></div>
 
@@ -291,17 +318,10 @@ const CONFIG = {
   headerLabel: ["HAPPY", "BIRTHDAY"],
   greeting: "Happy Birthday to you",
   introText: "Dear, we are coming to redefine style",
-  message: `Happy birthday, Hilda, our brightest part of the day,
-    With a smile that chases every cloud away.
-    Your eyes hold a kindness we are lucky to know,
-    And any room feels softer from your glow.
-    You give so freely, with a heart wide and true,
-    So today all that love comes back home to you.
-    May your laughter be loud and your worries be few,
-    May the dreams you've been nursing start coming through.
-    However the years and the miles may run,
-    We adore you, today and in all days to come
-    WE \u2764\uFE0F ANSAH-ABEDI HILDA.`,
+  message: "Write your special birthday message here.\n\nMake it heartfelt and personal. It can be as long as you like.",
+  madeBy: "@Techprotocol",
+  whatsapp: "0545395049",   // your number with country code, digits only, e.g. "447000000000"
+  menuHint: "Tap the three lines ☰ at the top right, then choose Gallery to see your photos.",
   homeBackground: "images/photo2.jpg",
   backgroundFade: 0.6,   // 0 = photo fully clear, 1 = hidden under cream
   loadingSeconds: 8,
@@ -346,6 +366,9 @@ document.title = `Happy Birthday, ${CONFIG.name}!`;
 $("friend").textContent = CONFIG.name;
 CONFIG.headerLabel.forEach((t, i) => { if (i) $("label").append(el("br")); $("label").append(t); });
 $("greeting").textContent = CONFIG.greeting;
+$("hint").textContent = CONFIG.menuHint;
+$("credit-text").textContent = `© ${new Date().getFullYear()} Made by ${CONFIG.madeBy}`;
+if (CONFIG.whatsapp) $("credit").href = `https://wa.me/${CONFIG.whatsapp.replace(/\D/g, "")}`;
 $("day").textContent = CONFIG.birthday.day;
 $("month").textContent = fmt(bday, { month: "long" });
 $("home").style.setProperty("--home-photo", `url("${CONFIG.homeBackground}")`);
@@ -388,13 +411,24 @@ for (let i = 0; i < 60; i++) {
   $("ticks").append(line);
 }
 
+const loadImage = src => new Promise(done => { const i = new Image(); i.onload = i.onerror = done; i.src = src; });
+$("home").classList.add("waiting");
+const backgroundReady = loadImage(CONFIG.homeBackground).then(() => $("home").classList.remove("waiting"));
+
 function runLoader() {
+  // Wait for the song and main photo, but never more than the extra time below
+  const maxExtra = 7000;
+  let assetsReady = false;
+  Promise.all([songReady, backgroundReady]).then(() => assetsReady = true);
+  CONFIG.photos.forEach(p => loadImage(p.src));
   const total = CONFIG.loadingSeconds * 1000, start = performance.now();
   const msgs = CONFIG.loadingMessages;
   let shownMsg = 0;
   $("sweet").textContent = msgs[0] || "";
   (function tick(now) {
-    const part = Math.min(1, Math.max(0, (now - start) / total));
+    const waited = now - start;
+    const done = waited >= total && (assetsReady || waited >= total + maxExtra);
+    const part = done ? 1 : Math.min(.99, Math.max(0, waited / total));
     const pct = Math.round(part * 100);
     $("fill").style.width = pct + "%";
     $("loader-text").textContent = `Loading ${pct}%`;
@@ -405,7 +439,10 @@ function runLoader() {
       setTimeout(() => { $("sweet").textContent = msgs[i]; $("sweet").classList.remove("swap"); }, 350);
     }
     if (part < 1) requestAnimationFrame(tick);
-    else { $("loader").classList.add("done"); runIntro(); }
+    else {
+      if (!assetsReady) setSong(CONFIG.song);   // slow connection: stream it instead
+      $("loader").classList.add("done"); runIntro();
+    }
   })(start);
 }
 
@@ -414,11 +451,21 @@ function runLoader() {
 // So: try when the home page appears, and if blocked, start on the first tap.
 const song = $("song");
 let musicWanted = false, userPaused = false;
-if (CONFIG.song) { song.src = CONFIG.song; $("music").hidden = false; }
+if (CONFIG.song) $("music").hidden = false;
 song.onerror = () => { $("music").hidden = true; };
 song.onplay = () => $("music").classList.remove("off");
 song.onpause = () => $("music").classList.add("off");
-const playSong = () => { if (CONFIG.song) song.play().catch(() => {}); };
+const playSong = () => { if (song.getAttribute("src")) song.play().catch(() => {}); };
+function setSong(src) {
+  if (song.getAttribute("src")) return;
+  song.src = src;
+  if (musicWanted && !userPaused) playSong();
+}
+// Downloads the whole song first, so it plays without stuttering
+const songReady = !CONFIG.song ? Promise.resolve() : fetch(CONFIG.song)
+  .then(r => { if (!r.ok) throw new Error("missing"); return r.blob(); })
+  .then(blob => setSong(URL.createObjectURL(blob)))
+  .catch(() => setSong(CONFIG.song));
 function startMusic() { musicWanted = true; if (!userPaused) playSong(); }
 ["pointerup", "keydown"].forEach(ev => document.addEventListener(ev, e => {
   if (!CONFIG.song || e.target.closest?.("#music") || !song.paused || userPaused) return;
@@ -472,7 +519,8 @@ function breakSeal() {
   at(() => {
     follow = true;
     stopLetter = typeInto($("letter"), CONFIG.message, 45,
-      () => { if (follow) scroller.scrollTop = scroller.scrollHeight; });
+      () => { if (follow) scroller.scrollTop = scroller.scrollHeight; },
+      () => mail.classList.add("done"));
   }, 3300);
 }
 // Stop auto-scrolling when the reader scrolls; resume at the bottom.
@@ -483,11 +531,15 @@ scroller.addEventListener("scroll", () => {
 
 /* ---------- Gallery ---------- */
 function picture(p) {
-  const img = new Image();
+  const box = el("div", "shim"), img = new Image();
+  const ready = () => { box.classList.remove("shim"); };
   img.alt = p.caption || `Photo ${p.n}`;
-  img.onerror = () => img.replaceWith(el("div", "missing", `Add ${p.src}`));
+  img.onload = ready;
+  img.onerror = () => { ready(); img.replaceWith(el("div", "missing", `Add ${p.src}`)); };
   img.src = p.src;
-  return img;
+  box.style.height = "100%";
+  box.append(img);
+  return box;
 }
 
 function renderCards() {
@@ -636,7 +688,7 @@ function openGallery() { $("gallery").classList.add("show"); showList(false); se
 function goHome() { $("gallery").classList.remove("show"); closeMail(); }
 
 const actions = {
-  music: () => { musicWanted = true; userPaused = !song.paused; userPaused ? song.pause() : playSong(); },
+  music: () => { closeMenu(); musicWanted = true; userPaused = !song.paused; userPaused ? song.pause() : playSong(); },
   menu: () => document.body.classList.toggle("menu-open"),
   home: () => { closeMenu(); goHome(); },
   gallery: () => { closeMenu(); closeMail(); openGallery(); },
